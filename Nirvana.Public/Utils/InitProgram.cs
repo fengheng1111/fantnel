@@ -137,8 +137,8 @@ public static class InitProgram {
         try {
             while (true)
                 try {
-                    // 1000毫秒 * 30 秒
-                    await Task.Delay(1000 * 30);
+                    // 1000毫秒 * 60 秒
+                    await Task.Delay(1000 * 60);
                     await X19Extensions.Nirvana.ApiAsync<EntityResponse<string>>("/api/tick?mode=fantnel", new Dictionary<string, string> {
                         { "system", PublicProgram.Mode },
                         { "arch", PublicProgram.Arch },
