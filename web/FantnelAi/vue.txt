@@ -1,23 +1,20 @@
 使用
 
-@fortawesome/fontawesome-free
-@fortawesome/fontawesome-svg-core
-@fortawesome/free-solid-svg-icons
-@fortawesome/vue-fontawesome
-
-@tailwindcss/vite
-tailwindcss
-
-vue-clipboard3
-vue-router
-
-axios
-
-vueuse/head
-
-vue3-geetest
-
-创建一个 vite.vue3 的 Fantnel 前端项目
+"@fortawesome/fontawesome-svg-core",
+"@fortawesome/free-brands-svg-icons",
+"@fortawesome/free-regular-svg-icons",
+"@fortawesome/free-solid-svg-icons",
+"@fortawesome/vue-fontawesome",
+"@tailwindcss/vite",
+"@vueuse/head",
+"axios",
+"framer-motion",
+"motion-v"
+"tailwindcss"
+"vue"
+"vue-clipboard3"
+"vue-router"
+"vue3-geetest"
 
 server: {
     proxy: {
@@ -27,3 +24,6 @@ server: {
       }
     }
 }
+
+
+创建一个名为 Fantnel 前端项目，注意使用终端创建并安装，不要手动创建 package.json。
