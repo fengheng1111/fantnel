@@ -15,6 +15,7 @@
 "vue-clipboard3"
 "vue-router"
 "vue3-geetest"
+typescript
 
 server: {
     proxy: {
@@ -26,4 +27,4 @@ server: {
 }
 
 
-创建一个名为 Fantnel 前端项目，注意使用终端创建并安装，不要手动创建 package.json。
+根据提供的多个文档，创建一个名为 Fantnel 的 webview 项目，注意使用终端创建并安装，不要手动创建 package.json。我希望有大量framer-motion。ui需要符合 移动端 和 桌面端，当宽度够小时，导航栏在底部。

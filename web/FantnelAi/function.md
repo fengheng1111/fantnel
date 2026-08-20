@@ -682,7 +682,7 @@ Fantnel
 | 项 | 值 |
 | --- | --- |
 | 验证组件 | geetest4 |
-| `captcha_id` | `fefebb64747ce99237ecdf1830f0ae63` |
+| `captcha_id` | `b2c6bd2d5f630c3ebacd2e955011ca83` |
 
 #### 流程
 

@@ -174,7 +174,7 @@
     </div>
   </div>
 
-  <GeetestCaptcha :config="{ captchaId: 'fefebb64747ce99237ecdf1830f0ae63', product: 'bind' }"
+  <GeetestCaptcha :config="{ captchaId: 'b2c6bd2d5f630c3ebacd2e955011ca83', product: 'bind' }"
     @initialized="onCaptchaInitialized" />
 
 </template>

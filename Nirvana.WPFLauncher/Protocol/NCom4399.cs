@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Net;
 using System.Net.Http;
+using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 using Nirvana.WPFLauncher.Entities.Pc4399.Com4399;
@@ -41,7 +42,10 @@ public static class NCom4399 {
         parameters.Add("captcha", sessionId);
 
         // 执行登录请求
-        var loginResponse = await Client.PostAsync("https://ptlogin.4399.com/oauth2/loginAndAuthorize.do?channel=&sdk=op&sdk_version=3.14.5.577", new FormUrlEncodedContent(parameters.GetAll()));
+        var request = new HttpRequestMessage(HttpMethod.Post, "https://ptlogin.4399.com/oauth2/loginAndAuthorize.do?channel=&sdk=op&sdk_version=3.18.0.682");
+        request.Headers.Add("Referer", "https://ptlogin.4399.com/oauth2/authorize.do");
+        request.Content = new StringContent(parameters.BuildQuery(), Encoding.UTF8, "application/x-www-form-urlencoded");
+        var loginResponse = await Client.SendAsync(request);
 
         var loginText = await loginResponse.Content.ReadAsStringAsync();
 
@@ -49,6 +53,12 @@ public static class NCom4399 {
         var errText = ExtractErrorTip(loginText);
         if (errText.Length > 0) {
             throw new Exception(errText);
+        }
+        
+        // 识别错误文本
+        if (!loginText.Contains("code"))
+        {
+            throw new Exception("Failed to deserialize: " + loginText);
         }
 
         var userInfoResponse = JsonSerializer.Deserialize<Entity4399UserInfoResponse>(loginText);

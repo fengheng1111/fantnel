@@ -28,7 +28,6 @@ public static class N4399 {
         var request = new HttpRequestMessage(HttpMethod.Post, "https://ptlogin.4399.com/ptlogin/login.do?v=1");
         request.Headers.Add("Referer", "http://ptlogin.4399.com/ptlogin/loginFrame.do");
         request.Content = new StringContent(parameters.BuildQuery(), Encoding.UTF8, "application/x-www-form-urlencoded");
-        ;
 
         var loginResponse = await client.SendAsync(request);
 
