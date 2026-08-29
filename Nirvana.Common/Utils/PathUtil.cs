@@ -9,12 +9,36 @@ public static class PathUtil {
     public static readonly string DetectOperating = Tools.DetectOperatingSystemMode();
     public static readonly string SystemArch = DetectOperating + "." + Tools.DetectArchitectureMode();
 
-    public static readonly string CachePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, ".game_cache");
-    public static readonly string ResourcePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "resources");
+    // 应用根目录 (单文件发布时 BaseDirectory 指向 %TEMP%\.net\... 临时解压目录, 优先使用可执行文件所在目录)
+    public static readonly string AppDirectory = GetAppDirectory();
 
-    public static readonly string UpdaterBasePath = AppDomain.CurrentDomain.BaseDirectory;
+    public static readonly string CachePath = Path.Combine(AppDirectory, ".game_cache");
+    public static readonly string ResourcePath = Path.Combine(AppDirectory, "resources");
+
+    public static readonly string UpdaterBasePath = AppDirectory;
     public static readonly string UpdaterPath = Path.Combine(UpdaterBasePath, "updater");
-    public static readonly string PluginsPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "plugins");
+    public static readonly string PluginsPath = Path.Combine(AppDirectory, "plugins");
+
+    /**
+     * 获取应用根目录
+     * 单文件发布(自解压)时 BaseDirectory 指向 %TEMP%\.net\... 临时目录, 此时使用可执行文件所在目录
+     */
+    private static string GetAppDirectory()
+    {
+        var baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
+        var extractMark = $"{Path.DirectorySeparatorChar}.net{Path.DirectorySeparatorChar}";
+        if (baseDirectory.Contains(extractMark)) {
+            var processPath = Environment.ProcessPath;
+            if (!string.IsNullOrEmpty(processPath)) {
+                var directory = Path.GetDirectoryName(processPath);
+                if (!string.IsNullOrEmpty(directory)) {
+                    return directory;
+                }
+            }
+        }
+
+        return baseDirectory;
+    }
 
     // 脚本后缀
     public static readonly string ScriptSuffix = RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ? ".bat" : RuntimeInformation.IsOSPlatform(OSPlatform.OSX) ? ".command" : ".sh";
@@ -22,6 +46,8 @@ public static class PathUtil {
     public static readonly string ScriptPath = Path.Combine(UpdaterPath, "update" + ScriptSuffix);
 
     public static readonly string CustomModsPath = Path.Combine(ResourcePath, "mods");
+
+    public static readonly string SakuraToolsPath = Path.Combine(ResourcePath, "SakuraTools");
 
     public static readonly string GamePath = Path.Combine(CachePath, "Game");
 

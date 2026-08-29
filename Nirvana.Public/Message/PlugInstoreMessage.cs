@@ -6,6 +6,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Nirvana.Common;
 using Nirvana.Common.Entities;
+using Nirvana.Common.Utils;
 using Nirvana.Common.Utils.CodeTools;
 using Nirvana.Development.Manager;
 using Nirvana.Game.Launcher.Utils;
@@ -133,7 +134,7 @@ public static class PlugInstoreMessage {
 
         PluginManager.DeletePlugin(id);
         // 下载插件 保存路径
-        var path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "plugins");
+        var path = PathUtil.PluginsPath;
         // 自动插件 插件 文件夹
         Directory.CreateDirectory(path);
         // 自动插件 插件 文件名

@@ -16,6 +16,14 @@ public class GameLaunchController : ControllerBase {
         return Ok(Code.ToJson(ErrorCode.Success));
     }
 
+    // 半自动托盒代理 (启动白端 + SakuraTools 注入器)
+    [HttpGet("/api/gamelaunch/semilaunch")]
+    public IActionResult LaunchSemiAutoProxyGame([FromQuery] string id, [FromQuery] string name, [FromQuery] string mode = "net")
+    {
+        LaunchMessage.LaunchSemiAutoProxyGame(id, name, mode).GetAwaiter().GetResult();
+        return Ok(Code.ToJson(ErrorCode.Success));
+    }
+
     [HttpGet("/api/gamelaunch/get")]
     public IActionResult GetLauncherService()
     {

@@ -80,7 +80,7 @@ public class CommandService {
         InstallNativeDll();
 
         // 保存到文件，方便调试
-        var scriptPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "command" + PathUtil.ScriptSuffix);
+        var scriptPath = Path.Combine(PathUtil.AppDirectory, "command" + PathUtil.ScriptSuffix);
         Tools.SaveShellScript(scriptPath, GetJavaCommand()).GetAwaiter().GetResult();
 
         var optionsPath = Path.Combine(WorkPath, "options.txt");

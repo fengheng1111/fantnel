@@ -76,6 +76,11 @@ export async function launchGame(id, name, mode = "net") {
     return await axios.get(`/api/gamelaunch/launch?id=${id}&name=${name}&mode=${mode}`).then(res => res.data);
 }
 
+// 启动游戏白端 (半自动托盒代理)
+export async function launchSemiAutoProxy(id, name, mode = "net") {
+    return await axios.get(`/api/gamelaunch/semilaunch?id=${id}&name=${name}&mode=${mode}`).then(res => res.data);
+}
+
 // 获取插件列表
 export async function getPlugins() {
     return await axios.get("/api/plugins/get").then(res => res.data);
