@@ -73,6 +73,7 @@
             </button>
             <button type="submit" class="launch-game-btn">启动游戏</button>
             <button type="button" @click="launchProxyBtn" class="launch-proxy-btn">启动代理</button>
+            <button type="button" @click="launchSemiAutoProxyBtn" class="launch-semiauto-btn">半自动托盒代理</button>
             <button type="button" @click="showLaunchModal = false" class="cancel-btn">取消</button>
           </div>
         </form>
@@ -145,7 +146,7 @@
 <script setup>
 import { ref, onMounted, watchEffect } from 'vue'
 import { useRoute } from 'vue-router'
-import { selectServer, getServerInfo, addServerRole, launchGame, switchAccount, getGameAccount, launchProxy, getServerPlugins } from '../../../utils/Tools'
+import { selectServer, getServerInfo, addServerRole, launchGame, switchAccount, getGameAccount, launchProxy, launchSemiAutoProxy, getServerPlugins } from '../../../utils/Tools'
 import randomNameData from '../../../../public/random.name.json'
 
 const route = useRoute()
@@ -373,6 +374,23 @@ function launchProxyConfirm() {
   noticeText.value = "正在启动代理中，请稍后.....";
   launchProxy(serverId, selectedGame.value).then(data => {
     // 启动代理完成，更多信息请查看控制台
+    noticeText.value = data.msg;
+  }).catch(err => {
+    noticeText.value = err.message;
+  });
+  showNotice.value = true;
+}
+
+function launchSemiAutoProxyBtn() {
+  if (!selectedGame.value) {
+    noticeText.value = '请选择游戏名称';
+    showNotice.value = true;
+    return;
+  }
+  showLaunchModal.value = false
+  noticeText.value = "正在启动半自动托盒代理中，请稍后.....";
+  launchSemiAutoProxy(serverId, selectedGame.value).then(data => {
+    // 启动半自动托盒代理完成，更多信息请查看控制台
     noticeText.value = data.msg;
   }).catch(err => {
     noticeText.value = err.message;
@@ -615,11 +633,13 @@ function handleNoticeOk() {
 .modal-actions {
   display: flex;
   justify-content: flex-end;
+  flex-wrap: wrap;
   margin-top: 20px;
   gap: 10px;
 }
 
 .launch-game-btn,
+.launch-semiauto-btn,
 .launch-proxy-btn,
 .cancel-btn {
   padding: 8px 15px;
@@ -635,6 +655,11 @@ function handleNoticeOk() {
 
 .launch-proxy-btn {
   background-color: #2196F3;
+  color: white;
+}
+
+.launch-semiauto-btn {
+  background-color: #FF9800;
   color: white;
 }
 

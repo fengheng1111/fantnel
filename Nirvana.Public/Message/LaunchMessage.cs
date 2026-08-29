@@ -1,4 +1,5 @@
 ﻿using System.IO;
+using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using Nirvana.Common;
 using Nirvana.Common.Entities;
@@ -28,6 +29,28 @@ public static class LaunchMessage {
         }
 
         return await LaunchGameNet(id, name);
+    }
+
+    // 启动游戏 (半自动托盒代理)
+    public static async Task<LauncherService> LaunchSemiAutoProxyGame(string id, string name, string mode = "net")
+    {
+        Log.Information("--------------");
+        Log.Information("正在启动半自动托盒代理...");
+        Log.Information("名称：{0}", name);
+
+        // SakuraTools 仅支持 Windows
+        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows)) {
+            throw new SakuraToolsException("半自动托盒代理仅支持 Windows 系统");
+        }
+
+        // 检查并下载 SakuraTools (injector.exe / MinecraftProxy.dll)
+        await SakuraToolsManager.EnsureToolsAsync();
+
+        // 以管理员权限运行注入器 (注入器会自动等待游戏窗口出现后注入)
+        SakuraToolsManager.StartInjector();
+
+        // 启动白端游戏
+        return await LaunchGame(id, name, mode);
     }
 
     private static async Task<LauncherService> LaunchGameRental(string id, string name)
